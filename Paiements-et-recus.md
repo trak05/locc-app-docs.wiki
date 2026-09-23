@@ -1,0 +1,28 @@
+# Paiements et reçus
+
+## Résumé
+Ce domaine couvre l'historique des paiements de loyer et la production de reçus. Pour chaque paiement enregistré, l'utilisateur peut obtenir un reçu PDF reprenant le bien, le locataire, la période et le montant.
+
+## Acteurs
+- **Propriétaire (OWNER)** : consulte l'historique des paiements et télécharge le reçu d'un paiement.
+- **Locataire (TENANT)** : consulte l'historique de ses paiements et télécharge ses reçus.
+
+## Parcours utilisateur
+1. L'utilisateur consulte l'historique des paiements.
+2. Sur un paiement, il demande le reçu.
+3. Un reçu PDF est généré et téléchargé.
+
+## Règles métier
+- Un reçu est généré pour un seul paiement à la fois.
+- Le reçu mentionne le bien, le locataire, la période et le montant.
+- La mise en page du reçu est simple et lisible, sans personnalisation (pas de logo ni de couleurs spécifiques).
+
+## Hors périmètre
+- Génération en masse (tous les reçus d'un bail en une fois).
+- Envoi du reçu par email.
+- Personnalisation visuelle poussée du reçu (logo, couleurs).
+
+## Historique des évolutions
+| Date | Spec | Commits | Évolution |
+|---|---|---|---|
+| 2026-09-21 | loc-5-recu-paiement-pdf | reprise | Reçu PDF téléchargeable pour un paiement de l'historique. |

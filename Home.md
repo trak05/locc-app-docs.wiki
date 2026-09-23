@@ -1,1 +1,20 @@
-Welcome to the locc-app-docs wiki!
+# loc-app — Documentation métier
+
+**loc-app** est une application de gestion locative d'un ou plusieurs appartements. Elle permet au propriétaire de suivre ses biens, ses locataires, ses baux et les loyers associés, et au locataire de consulter les documents qui le concernent.
+
+## Rôles
+
+- **Propriétaire (OWNER)** : gère les biens, les locataires et les baux, suit les loyers, génère les documents (reçus, avis d'échéance) et reçoit les notifications.
+- **Locataire (TENANT)** : consulte et télécharge les documents relatifs à ses propres loyers.
+
+## Domaines documentés
+
+| Domaine | Page | Specs couvertes | Dernière mise à jour |
+|---|---|---|---|
+| Baux | [[Baux|Baux]] | ajouter-un-bail | 2026-09-17 |
+| Paiements et reçus | [[Paiements et reçus|Paiements-et-recus]] | loc-5-recu-paiement-pdf | 2026-09-21 |
+| Avis d'échéance | [[Avis d'échéance|Avis-d-echeance]] | loc-6-avis-echeance, loc-7-avis-echeance-enrichi, loc-8-notification-avis-echeance | 2026-09-21 |
+
+## Évolutions sans impact métier
+
+Les évolutions purement visuelles (sans règle métier) ne font pas l'objet d'une page : bouton « Ajouter » restylé (bouton-ajouter-style), passé en rouge (bouton-ajouter-rouge), puis revenu à sa couleur verte d'origine (loc-4-bouton-ajouter-vert).
