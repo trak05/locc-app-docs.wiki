@@ -9,7 +9,7 @@ L'avis d'échéance est un document PDF formel qui informe un locataire du monta
 
 ## Parcours utilisateur
 1. **Génération manuelle** : depuis l'écran de suivi des loyers d'une location, le propriétaire clique sur « Avis » pour un loyer en attente ou en retard. Le PDF est généré et téléchargé, et l'avis est ajouté à l'historique du bail comme avis manuel.
-2. **Génération automatique** : chaque 20 du mois, sans action du propriétaire, l'application produit un avis pour chaque bail actif dont le loyer du mois courant n'est pas payé. Ces avis sont ajoutés à l'historique comme avis automatiques.
+2. **Génération automatique** : chaque 1er du mois à 8h, sans action du propriétaire, l'application produit un avis pour chaque bail actif dont le loyer du mois courant n'est pas payé. Ces avis sont ajoutés à l'historique comme avis automatiques.
 3. **Information du propriétaire** : au prochain chargement de l'application, un bandeau du tableau de bord signale les avis générés automatiquement.
 4. **Notification** : à chaque nouvel avis, manuel ou automatique, une notification arrive en temps réel dans la cloche de la barre de navigation. La cloche affiche le nombre de notifications non lues. Chaque notification indique le bail ou le locataire concerné et la date de génération. Ouvrir la liste de la cloche marque comme lues toutes les notifications affichées.
 5. **Historique** : pour chaque bail, le propriétaire consulte la liste des avis déjà générés et peut retélécharger le document.
@@ -28,9 +28,9 @@ L'avis d'échéance est un document PDF formel qui informe un locataire du monta
 - Le document est le même quelle que soit la relance (pas de distinction entre 1re et 2e relance). Il n'affiche ni montant déjà payé ni solde : ce vocabulaire est réservé au reçu.
 - Le document est régénéré à chaque demande à partir de l'état actuel du loyer. Un PDF déjà téléchargé reste un fichier figé chez l'utilisateur.
 - Génération automatique :
-  - elle a lieu le 20 du mois, week-end compris (pas de notion de jour ouvré) ;
+  - elle a lieu le 1er du mois à 8h, week-end compris (pas de notion de jour ouvré) ;
   - elle ne concerne que le mois courant et les baux actifs non payés, sans rattrapage des mois précédents ;
-  - si un loyer reste impayé plusieurs mois de suite, un nouvel avis est produit chaque 20 pour le mois en cours ;
+  - si un loyer reste impayé plusieurs mois de suite, un nouvel avis est produit chaque 1er du mois pour le mois en cours ;
   - un échec sur un bail n'empêche pas le traitement des autres baux, mais l'application ne prévient pas le propriétaire de cet échec.
 - Historique des avis :
   - chaque avis généré, manuel ou automatique, est inscrit dans l'historique du bail avec son origine ;
@@ -60,3 +60,4 @@ L'avis d'échéance est un document PDF formel qui informe un locataire du monta
 | 2026-09-21 | loc-6-avis-echeance | reprise | Génération manuelle d'un avis d'échéance PDF pour un loyer en attente ou en retard, accessible au propriétaire et au locataire concerné. |
 | 2026-09-21 | loc-7-avis-echeance-enrichi | reprise | Document enrichi (titre avec le bien et le mois, blocs bailleur et locataire, période, montant dû mis en valeur). Génération automatique le 20 du mois, historique des avis par bail, bandeau d'information sur le tableau de bord. |
 | 2026-09-21 | loc-8-notification-avis-echeance | reprise | Notification en temps réel du propriétaire à chaque nouvel avis, avec une cloche et un compteur de non-lus dans la barre de navigation. |
+| 2026-09-23 | — | ajustement | Génération automatique déplacée au 1er du mois à 8h (au lieu du 20). |
