@@ -13,7 +13,7 @@
 |---|---|---|---|
 | Baux | [[Baux|Baux]] | ajouter-un-bail | 2026-09-17 |
 | Paiements et reçus | [[Paiements et reçus|Paiements-et-recus]] | loc-5-recu-paiement-pdf | 2026-09-21 |
-| Avis d'échéance | [[Avis d'échéance|Avis-d-echeance]] | loc-6-avis-echeance, loc-7-avis-echeance-enrichi, loc-8-notification-avis-echeance | 2026-09-21 |
+| Avis d'échéance | [[Avis d'échéance|Avis-d-echeance]] | loc-6-avis-echeance, loc-7-avis-echeance-enrichi, loc-8-notification-avis-echeance | 2026-09-23 |
 
 ## Évolutions sans impact métier
 

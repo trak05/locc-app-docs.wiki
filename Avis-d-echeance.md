@@ -60,4 +60,4 @@ L'avis d'échéance est un document PDF formel qui informe un locataire du monta
 | 2026-09-21 | loc-6-avis-echeance | reprise | Génération manuelle d'un avis d'échéance PDF pour un loyer en attente ou en retard, accessible au propriétaire et au locataire concerné. |
 | 2026-09-21 | loc-7-avis-echeance-enrichi | reprise | Document enrichi (titre avec le bien et le mois, blocs bailleur et locataire, période, montant dû mis en valeur). Génération automatique le 20 du mois, historique des avis par bail, bandeau d'information sur le tableau de bord. |
 | 2026-09-21 | loc-8-notification-avis-echeance | reprise | Notification en temps réel du propriétaire à chaque nouvel avis, avec une cloche et un compteur de non-lus dans la barre de navigation. |
-| 2026-09-23 | — | ajustement | Génération automatique déplacée au 1er du mois à 8h (au lieu du 20). |
+| 2026-09-23 | — | back `03a6a10` | Génération automatique déplacée au 1er du mois à 8h (au lieu du 20). |
