@@ -1,7 +1,5 @@
 # Taux d'occupation
 
-> **Statut : en revue (PR ouverte, pas encore sur develop).** Cette évolution est développée mais pas encore livrée.
-
 ## Résumé
 Le taux d'occupation indique, en pourcentage, la part du temps pendant laquelle un bien a été loué sur les 12 derniers mois. Le propriétaire le voit pour chacun de ses biens et pour tout son parc, afin de mesurer sa rentabilité et de repérer les biens qui restent trop longtemps vacants.
 
@@ -36,4 +34,4 @@ Le taux d'occupation indique, en pourcentage, la part du temps pendant laquelle 
 ## Historique des évolutions
 | Date | Spec | Commits | Évolution |
 |---|---|---|---|
-| 2026-09-24 | loc-11-taux-occupation | front `45f1158` · back `300cc5c` | *En revue (PR ouverte, pas encore sur develop).* Taux d'occupation par bien et global sur les 12 derniers mois. |
+| 2026-09-24 | loc-11-taux-occupation | front `45f1158` · back `300cc5c` | Taux d'occupation par bien et global sur les 12 derniers mois. |

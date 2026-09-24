@@ -1,23 +1,32 @@
 # Compte et connexion
 
-> **Statut : en revue (PR ouverte, pas encore sur develop).** Les trois évolutions décrites sur cette page (dernière connexion, changement de mot de passe, mot de passe oublié) sont développées mais pas encore livrées.
+> **Statut :** la dernière connexion, le changement de mot de passe et la déconnexion sont livrés. Deux évolutions sont développées mais pas encore livrées : **mot de passe oublié** (en revue, PR ouverte, pas encore sur develop) et **modification des informations personnelles** (en revue, PR à ouvrir, pas encore sur develop).
 
 ## Résumé
-Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se connecter, se déconnecter, repérer une connexion qu'il n'a pas faite lui-même, changer son mot de passe et en définir un nouveau s'il l'a oublié. Il concerne de la même façon le propriétaire et le locataire, chacun n'agissant que sur son propre compte.
+Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se connecter, se déconnecter, repérer une connexion qu'il n'a pas faite lui-même, tenir à jour ses informations personnelles, changer son mot de passe et en définir un nouveau s'il l'a oublié. Il concerne de la même façon le propriétaire et le locataire, chacun n'agissant que sur son propre compte.
 
 ## Acteurs
-- **Propriétaire (OWNER)** : voit sa connexion précédente, change son mot de passe, se déconnecte, réinitialise son mot de passe oublié.
+- **Propriétaire (OWNER)** : voit sa connexion précédente, modifie ses informations personnelles, change son mot de passe, se déconnecte, réinitialise son mot de passe oublié.
 - **Locataire (TENANT)** : mêmes possibilités, uniquement pour son propre compte.
 
 ## Parcours utilisateur
 
-### Voir sa connexion précédente (en revue : PR ouverte, pas encore sur develop)
+### Voir sa connexion précédente
 1. L'utilisateur se connecte avec son identifiant et son mot de passe.
 2. Son tableau de bord affiche « Dernière connexion : le JJ/MM/AAAA à HHhMM », c'est-à-dire la date de sa connexion **précédente**, pas celle en cours.
 3. Lors de sa toute première connexion, le tableau de bord affiche « Première connexion ».
 
-### Changer son mot de passe (en revue : PR ouverte, pas encore sur develop)
-1. Depuis la barre de navigation, l'utilisateur connecté clique sur « Mot de passe » (entre sa pastille et « Déconnexion »). Une page dédiée s'ouvre, distincte de ses informations personnelles.
+### Modifier ses informations personnelles (en revue : PR à ouvrir, pas encore sur develop)
+1. Depuis la barre de navigation, l'utilisateur connecté clique sur sa pastille d'initiales. Une page « Mon profil » s'ouvre.
+2. Elle affiche ses informations actuelles, déjà remplies : nom, prénom, email, téléphone, civilité. Son identifiant de connexion et son rôle sont affichés sans pouvoir être modifiés.
+3. Il modifie ce qu'il souhaite et enregistre.
+4. Si une saisie est invalide (champ obligatoire vide, email mal formé, email déjà utilisé par un autre compte), l'enregistrement est bloqué et un message explique pourquoi. Ses autres saisies sont conservées.
+5. Si tout est correct, le message « Vos informations ont été mises à jour. » s'affiche et il reste sur la page. Sa pastille et tous les affichages de son nom et prénom se mettent à jour aussitôt, sans recharger l'application.
+6. Un lien « Changer mon mot de passe » mène à la page de changement de mot de passe.
+7. Le lien « Retour » ramène au tableau de bord sans rien enregistrer : ses informations d'origine restent inchangées.
+
+### Changer son mot de passe
+1. Depuis la barre de navigation, l'utilisateur connecté clique sur « Mot de passe » (entre sa pastille et « Déconnexion »). Une page dédiée s'ouvre, distincte de ses informations personnelles. *(En revue avec la modification des informations personnelles : elle sera aussi accessible depuis la page « Mon profil ».)*
 2. Il saisit son mot de passe actuel, puis deux fois le nouveau.
 3. En cas d'erreur, un message précise laquelle : mot de passe actuel incorrect, saisies différentes, ou règle de robustesse non respectée.
 4. Si tout est correct, un message confirme le changement et le formulaire est vidé. Il reste connecté sur cet appareil.
@@ -37,7 +46,7 @@ Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se conne
 
 ## Règles métier
 
-### Dernière connexion (en revue : PR ouverte, pas encore sur develop)
+### Dernière connexion
 - Seule une connexion réussie (identifiant et mot de passe saisis) compte. Une tentative avec un mauvais mot de passe ne change rien.
 - Rouvrir l'application alors qu'on est encore connecté ne compte pas comme une connexion.
 - Une seule date est conservée, sans historique : chaque connexion remplace la précédente.
@@ -47,14 +56,24 @@ Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se conne
 - L'information n'apparaît que sur le tableau de bord.
 - Comptes existants : ils verront « Première connexion » à leur prochaine connexion. Pour une session ouverte avant la mise en service, la ligne est masquée jusqu'à la prochaine connexion.
 
-### Règle de robustesse du mot de passe (en revue : PR ouverte, pas encore sur develop)
+### Informations personnelles (en revue : PR à ouvrir, pas encore sur develop)
+- Chacun ne peut modifier que ses propres informations depuis la page « Mon profil », quel que soit son rôle. Le propriétaire continue de gérer les informations de ses locataires depuis la gestion des locataires.
+- Informations modifiables : nom et prénom (obligatoires), email (obligatoire, au format valide), téléphone (facultatif, saisie libre), civilité (facultative : M ou Mme).
+- L'identifiant de connexion et le rôle ne sont pas modifiables. Changer son email ne change pas son identifiant : on continue à se connecter de la même façon.
+- Un email déjà utilisé par un autre compte est refusé (« Cet email est déjà utilisé »), **sans tenir compte des majuscules** : `A@x.fr` et `a@x.fr` sont considérés comme le même email.
+- Le téléphone n'a pas à être unique.
+- Changer son email **ne redemande pas** le mot de passe actuel (choix assumé pour cette version). Le nouvel email devient l'adresse utilisée pour le mot de passe oublié.
+- Rien n'est enregistré tant que l'utilisateur ne valide pas.
+- Aucune notification n'est envoyée : le message à l'écran suffit.
+
+### Règle de robustesse du mot de passe
 - Commune au changement de mot de passe et au mot de passe oublié.
 - Au moins 8 caractères, sans exigence de chiffre ni de caractère spécial. Les espaces comptent dans la longueur.
 - Longueur maximale technique d'environ 72 caractères.
 - Lors d'un changement de mot de passe, le nouveau doit être différent de l'actuel. Cette règle ne s'applique pas au mot de passe oublié.
 - La règle ne s'applique qu'aux nouveaux mots de passe : les mots de passe existants plus courts restent valides, sans changement forcé.
 
-### Changement de mot de passe (en revue : PR ouverte, pas encore sur develop)
+### Changement de mot de passe
 - Un utilisateur ne peut changer que son propre mot de passe, et doit fournir son mot de passe actuel.
 - Après le changement, l'ancien mot de passe est refusé et le nouveau accepté.
 - Les autres appareils déjà connectés ne sont pas déconnectés : leur accès reste valable 24 h au plus.
@@ -79,10 +98,16 @@ Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se conne
 - Réinitialisation par SMS ou téléphone.
 - Parcours dédié « identifiant oublié » (l'identifiant est rappelé dans l'email de réinitialisation).
 - Propriétaire qui n'a plus accès à son email : traité manuellement par le support.
+- Modification des informations d'un locataire par le propriétaire depuis la page « Mon profil » (cela reste dans la gestion des locataires).
+- Demande du mot de passe actuel lors d'un changement d'email.
+- Historique des modifications des informations personnelles, notification lors d'un changement de profil.
+- Unicité du numéro de téléphone.
+- Retrait du lien « Mot de passe » de la barre de navigation (prévu dans une évolution ultérieure).
 
 ## Historique des évolutions
 | Date | Spec | Commits | Évolution |
 |---|---|---|---|
-| 2026-09-24 | loc-10-derniere-connexion | front `75d8162` · back `bc00c26` | *En revue (PR ouverte, pas encore sur develop).* Affichage de la connexion précédente sur le tableau de bord. |
-| 2026-09-24 | loc-12-securite-compte-connecte | front `5a0fe33` · back `0c02894` | *En revue (PR ouverte, pas encore sur develop).* Changement de son mot de passe et règle de robustesse commune. Déconnexion : existante, vérifiée. |
+| 2026-09-24 | loc-10-derniere-connexion | front `75d8162` · back `bc00c26` | Affichage de la connexion précédente sur le tableau de bord. |
+| 2026-09-24 | loc-12-securite-compte-connecte | front `5a0fe33` · back `0c02894` | Changement de son mot de passe et règle de robustesse commune. Déconnexion : existante, vérifiée. |
 | 2026-09-24 | loc-13-mot-de-passe-oublie | front `eda2325` · back `9bd910d` | *En revue (PR ouverte, pas encore sur develop).* Réinitialisation d'un mot de passe oublié par email depuis l'écran de connexion. |
+| 2026-09-24 | loc-9-modifier-profil | front `153ab65` · back `ddc6c57` | *En revue (PR à ouvrir, pas encore sur develop).* Modification de ses informations personnelles depuis la pastille de profil, email unique sans tenir compte des majuscules, lien vers le changement de mot de passe. |
