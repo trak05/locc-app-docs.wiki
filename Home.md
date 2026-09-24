@@ -14,7 +14,7 @@
 | Baux | [[Baux|Baux]] | ajouter-un-bail | 2026-09-17 |
 | Paiements et reçus | [[Paiements et reçus|Paiements-et-recus]] | loc-5-recu-paiement-pdf | 2026-09-21 |
 | Avis d'échéance | [[Avis d'échéance|Avis-d-echeance]] | loc-6-avis-echeance, loc-7-avis-echeance-enrichi, loc-8-notification-avis-echeance | 2026-09-23 |
-| Compte et connexion *(en partie en revue : loc-14 PR à ouvrir, pas encore sur develop)* | [[Compte et connexion|Compte-et-connexion]] | loc-10-derniere-connexion, loc-12-securite-compte-connecte, loc-13-mot-de-passe-oublie, loc-9-modifier-profil, loc-14-retirer-mot-de-passe-navigation | 2026-09-24 |
+| Compte et connexion | [[Compte et connexion|Compte-et-connexion]] | loc-10-derniere-connexion, loc-12-securite-compte-connecte, loc-13-mot-de-passe-oublie, loc-9-modifier-profil, loc-14-retirer-mot-de-passe-navigation | 2026-09-24 |
 | Taux d'occupation | [[Taux d'occupation|Taux-d-occupation]] | loc-11-taux-occupation | 2026-09-24 |
 
 ## Évolutions sans impact métier

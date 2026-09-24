@@ -1,6 +1,6 @@
 # Compte et connexion
 
-> **Statut :** la dernière connexion, la modification des informations personnelles, le changement de mot de passe, le mot de passe oublié et la déconnexion sont livrés. Une évolution est développée mais pas encore livrée : **changement de mot de passe accessible uniquement depuis « Mon profil »**, le lien « Mot de passe » étant retiré de la barre de navigation (en revue, PR à ouvrir, pas encore sur develop).
+> **Statut :** la dernière connexion, la modification des informations personnelles, le changement de mot de passe (accessible uniquement depuis « Mon profil »), le mot de passe oublié et la déconnexion sont livrés.
 
 ## Résumé
 Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se connecter, se déconnecter, repérer une connexion qu'il n'a pas faite lui-même, tenir à jour ses informations personnelles, changer son mot de passe et en définir un nouveau s'il l'a oublié. Il concerne de la même façon le propriétaire et le locataire, chacun n'agissant que sur son propre compte.
@@ -26,7 +26,6 @@ Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se conne
 7. Le lien « Retour » ramène au tableau de bord sans rien enregistrer : ses informations d'origine restent inchangées.
 
 ### Changer son mot de passe
-*(Accès depuis « Mon profil » uniquement et retour au profil : en revue, PR à ouvrir, pas encore sur develop.)*
 1. Depuis la page « Mon profil » (pastille d'initiales), l'utilisateur connecté clique sur « Changer mon mot de passe ». Une page dédiée s'ouvre, distincte de ses informations personnelles. La barre de navigation ne propose plus de lien « Mot de passe ».
 2. Il saisit son mot de passe actuel, puis deux fois le nouveau.
 3. En cas d'erreur, un message précise laquelle : mot de passe actuel incorrect, saisies différentes, ou règle de robustesse non respectée.
@@ -80,8 +79,8 @@ Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se conne
 - Après le changement, l'ancien mot de passe est refusé et le nouveau accepté.
 - Les autres appareils déjà connectés ne sont pas déconnectés : leur accès reste valable 24 h au plus.
 - Aucune limite de tentatives, aucun email de notification : le message à l'écran suffit.
-- *(En revue : PR à ouvrir.)* Dans l'application, le seul accès est le lien « Changer mon mot de passe » de la page « Mon profil », pour les deux rôles. L'adresse directe de la page reste utilisable (favoris). Sur cette page, aucune rubrique de la barre de navigation n'est mise en évidence.
-- *(En revue : PR à ouvrir.)* Sur l'application installée, l'ancienne barre de navigation (lien « Mot de passe » encore fonctionnel) peut rester visible jusqu'à la mise à jour automatique de l'application.
+- Dans l'application, le seul accès est le lien « Changer mon mot de passe » de la page « Mon profil », pour les deux rôles. L'adresse directe de la page reste utilisable (favoris). Sur cette page, aucune rubrique de la barre de navigation n'est mise en évidence.
+- Sur l'application installée, l'ancienne barre de navigation (lien « Mot de passe » encore fonctionnel) peut rester visible jusqu'à la mise à jour automatique de l'application.
 - Les utilisateurs ne sont pas prévenus du nouvel emplacement.
 
 ### Déconnexion
@@ -118,4 +117,4 @@ Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se conne
 | 2026-09-24 | loc-12-securite-compte-connecte | front `5a0fe33` · back `0c02894` | Changement de son mot de passe et règle de robustesse commune. Déconnexion : existante, vérifiée. |
 | 2026-09-24 | loc-13-mot-de-passe-oublie | front `eda2325` · back `9bd910d` | Réinitialisation d'un mot de passe oublié par email depuis l'écran de connexion. |
 | 2026-09-24 | loc-9-modifier-profil | front `153ab65` · back `ddc6c57` | Modification de ses informations personnelles depuis la pastille de profil, email unique sans tenir compte des majuscules, lien vers le changement de mot de passe. |
-| 2026-09-24 | loc-14-retirer-mot-de-passe-navigation | front `b0e90c0` | *En revue (PR à ouvrir, pas encore sur develop).* Retrait du lien « Mot de passe » de la barre de navigation : le changement de mot de passe s'ouvre depuis « Mon profil », et la page de mot de passe ramène au profil (« Retour au profil »). |
+| 2026-09-24 | loc-14-retirer-mot-de-passe-navigation | front `b0e90c0` | Retrait du lien « Mot de passe » de la barre de navigation : le changement de mot de passe s'ouvre depuis « Mon profil », et la page de mot de passe ramène au profil (« Retour au profil »). |
