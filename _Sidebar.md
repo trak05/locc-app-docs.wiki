@@ -10,3 +10,4 @@
 - [[Compte et connexion|Compte-et-connexion]]
 - [[Taux d'occupation|Taux-d-occupation]]
 - [[Mentions légales|Mentions-legales]]
+- [[Navigation|Navigation]]

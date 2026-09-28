@@ -17,6 +17,7 @@
 | Compte et connexion | [[Compte et connexion|Compte-et-connexion]] | loc-10-derniere-connexion, loc-12-securite-compte-connecte, loc-13-mot-de-passe-oublie, loc-9-modifier-profil, loc-14-retirer-mot-de-passe-navigation | 2026-09-24 |
 | Taux d'occupation | [[Taux d'occupation|Taux-d-occupation]] | loc-11-taux-occupation | 2026-09-24 |
 | Mentions légales | [[Mentions légales|Mentions-legales]] | loc-16-mentions-legales | 2026-09-28 |
+| Navigation | [[Navigation|Navigation]] | loc-17-logo-retour-accueil | 2026-09-28 |
 
 ## Évolutions sans impact métier
 
