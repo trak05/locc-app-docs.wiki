@@ -9,3 +9,4 @@
 - [[Avis d'échéance|Avis-d-echeance]]
 - [[Compte et connexion|Compte-et-connexion]]
 - [[Taux d'occupation|Taux-d-occupation]]
+- [[Mentions légales|Mentions-legales]]
