@@ -1,7 +1,7 @@
 # Navigation
 
 ## Résumé
-Ce domaine décrit comment l'utilisateur connecté se déplace dans l'application grâce à la barre de navigation affichée en haut de chaque écran protégé. Il couvre le retour à la page d'accueil et les rubriques proposées dans le menu.
+Ce domaine décrit comment l'utilisateur connecté se déplace dans l'application grâce à la barre de navigation affichée en haut de chaque écran protégé. Il couvre le retour à la page d'accueil et les rubriques proposées dans le menu, volontairement limitées à celles utilisées au quotidien.
 
 ## Acteurs
 - **Propriétaire (OWNER)** : revient à son accueil en cliquant sur le logo, accède à ses rubriques de gestion depuis le menu.
@@ -22,7 +22,8 @@ Ce domaine décrit comment l'utilisateur connecté se déplace dans l'applicatio
 - Le logo s'utilise au clavier (Tab puis Entrée) et est annoncé par les lecteurs d'écran comme un lien « Retour à l'accueil ».
 - Cliquer sur le logo depuis la page d'accueil ne provoque ni erreur ni perte de ce qui est affiché.
 - Si la session a expiré, l'utilisateur est renvoyé vers l'écran de connexion, comme pour toute autre rubrique du menu.
-- Les autres éléments de la barre restent inchangés, dans cet ordre : Biens, Locataires, Baux, Paiements (propriétaire), cloche de notifications (propriétaire), pastille de profil, Déconnexion.
+- La barre de navigation présente, dans cet ordre : le logo « Loc App » (retour à l'accueil), Biens, Locataires, Baux, puis la cloche de notifications (propriétaire), la pastille de profil et Déconnexion.
+- Le menu ne propose pas d'entrée « Paiements », pour aucun des deux rôles, ni sur ordinateur ni sur mobile. Les écrans de paiements restent accessibles par leurs chemins existants (depuis un bail, depuis le tableau de bord) et par adresse directe ; aucun repère de remplacement n'est ajouté au menu.
 - Sur mobile, la barre est la même que sur ordinateur (pas de menu déroulant) : le logo y reste visible et fonctionnel.
 
 ## Hors périmètre
@@ -30,8 +31,10 @@ Ce domaine décrit comment l'utilisateur connecté se déplace dans l'applicatio
 - Refonte graphique de la barre de navigation ou du logo, icône de l'application installée.
 - Menu déroulant ou menu « burger » sur mobile.
 - Mise en évidence d'une rubrique « page active » pour l'accueil.
+- Réorganisation ou restylage du menu ; nouveau raccourci permanent vers la vue d'ensemble des paiements.
 
 ## Historique des évolutions
 | Date | Spec | Commits | Évolution |
 |---|---|---|---|
 | 2026-09-28 | loc-17-logo-retour-accueil | front `0a0840a` | Le logo de la barre de navigation ramène à la page d'accueil propre au rôle ; l'entrée « Accueil » est retirée du menu. |
+| 2026-09-28 | loc-18-retirer-paiements-navbar | front `1f3a75c` | L'entrée « Paiements » est retirée de la barre de navigation (ordinateur et mobile, tous rôles) ; les écrans de paiements restent accessibles depuis un bail, le tableau de bord ou par adresse directe. |

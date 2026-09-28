@@ -12,12 +12,12 @@
 | Domaine | Page | Specs couvertes | Dernière mise à jour |
 |---|---|---|---|
 | Baux | [[Baux|Baux]] | ajouter-un-bail | 2026-09-17 |
-| Paiements et reçus | [[Paiements et reçus|Paiements-et-recus]] | loc-5-recu-paiement-pdf | 2026-09-21 |
+| Paiements et reçus | [[Paiements et reçus|Paiements-et-recus]] | loc-5-recu-paiement-pdf, loc-18-retirer-paiements-navbar | 2026-09-28 |
 | Avis d'échéance | [[Avis d'échéance|Avis-d-echeance]] | loc-6-avis-echeance, loc-7-avis-echeance-enrichi, loc-8-notification-avis-echeance | 2026-09-23 |
 | Compte et connexion | [[Compte et connexion|Compte-et-connexion]] | loc-10-derniere-connexion, loc-12-securite-compte-connecte, loc-13-mot-de-passe-oublie, loc-9-modifier-profil, loc-14-retirer-mot-de-passe-navigation | 2026-09-24 |
 | Taux d'occupation | [[Taux d'occupation|Taux-d-occupation]] | loc-11-taux-occupation | 2026-09-24 |
 | Mentions légales | [[Mentions légales|Mentions-legales]] | loc-16-mentions-legales | 2026-09-28 |
-| Navigation | [[Navigation|Navigation]] | loc-17-logo-retour-accueil | 2026-09-28 |
+| Navigation | [[Navigation|Navigation]] | loc-17-logo-retour-accueil, loc-18-retirer-paiements-navbar | 2026-09-28 |
 
 ## Évolutions sans impact métier
 

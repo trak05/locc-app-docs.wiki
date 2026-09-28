@@ -16,13 +16,17 @@ Ce domaine couvre l'historique des paiements de loyer et la production de reçus
 - Un reçu est généré pour un seul paiement à la fois.
 - Le reçu mentionne le bien, le locataire, la période et le montant.
 - La mise en page du reçu est simple et lisible, sans personnalisation (pas de logo ni de couleurs spécifiques).
+- Les paiements ne figurent pas dans la barre de navigation. On y accède par les chemins existants : le lien « Paiements » d'un bail (historique des paiements du bail, où l'on enregistre, modifie ou annule un paiement) et, pour le propriétaire, le lien « Voir le détail » du tableau de bord vers la vue d'ensemble des paiements, affiché uniquement lorsque des avis d'échéance ont été générés récemment.
+- La vue d'ensemble des paiements reste ouverte au propriétaire par son adresse directe (par exemple depuis un favori) ; elle n'est pas accessible au locataire.
 
 ## Hors périmètre
 - Génération en masse (tous les reçus d'un bail en une fois).
 - Envoi du reçu par email.
 - Personnalisation visuelle poussée du reçu (logo, couleurs).
+- Raccourci permanent vers la vue d'ensemble des paiements (tableau de bord, notifications…).
 
 ## Historique des évolutions
 | Date | Spec | Commits | Évolution |
 |---|---|---|---|
 | 2026-09-21 | loc-5-recu-paiement-pdf | reprise | Reçu PDF téléchargeable pour un paiement de l'historique. |
+| 2026-09-28 | loc-18-retirer-paiements-navbar | front `1f3a75c` | Plus d'entrée « Paiements » dans la barre de navigation : les écrans de paiements restent accessibles depuis un bail, le tableau de bord ou par adresse directe. |
