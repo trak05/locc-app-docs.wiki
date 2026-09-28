@@ -18,6 +18,7 @@
 | Taux d'occupation | [[Taux d'occupation|Taux-d-occupation]] | loc-11-taux-occupation | 2026-09-24 |
 | Mentions légales | [[Mentions légales|Mentions-legales]] | loc-16-mentions-legales | 2026-09-28 |
 | Navigation | [[Navigation|Navigation]] | loc-17-logo-retour-accueil, loc-18-retirer-paiements-navbar | 2026-09-28 |
+| Installation et mise à jour | [[Installation et mise à jour|Installation-et-mise-a-jour]] | loc-21-deploiement-docker-vm | 2026-09-28 |
 
 ## Évolutions sans impact métier
 
