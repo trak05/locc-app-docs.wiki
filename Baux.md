@@ -11,6 +11,7 @@ Un bail relie un bien à un locataire pour une période donnée, avec un loyer e
 1. **Création** : le propriétaire ouvre la page Baux, clique sur « Ajouter un bail », renseigne le bail (bien concerné, locataire, dates, loyer, dépôt de garantie) et valide. Le nouveau bail apparaît dans la liste.
 2. **Modification** : sur la ligne d'un bail, le propriétaire choisit « Modifier ». Le bail s'ouvre pré-rempli ; le bien et le locataire sont affichés sans pouvoir être changés. Il ajuste les dates, le loyer ou le dépôt de garantie et valide. Les nouvelles valeurs apparaissent dans la liste et sont conservées après rechargement.
 3. **Suppression** : sur la ligne d'un bail, le propriétaire choisit « Supprimer ». Une confirmation lui rappelle le bien et le locataire concernés. S'il annule, rien n'est supprimé ; s'il confirme, le bail disparaît de la liste et le taux d'occupation ainsi que la vue d'ensemble des paiements sont mis à jour.
+4. **Paiements d'un bail** : sur la ligne d'un bail, le propriétaire clique sur l'icône billet (infobulle « Voir les paiements de ce bail ») et arrive sur l'historique des paiements de ce bail. Sur chaque ligne, les actions se présentent dans l'ordre Paiements, Modifier, Supprimer, toutes sous forme d'icônes.
 
 ## Règles métier
 - La création, la modification et la suppression d'un bail se font depuis l'application, sans intervention technique.
@@ -47,3 +48,4 @@ Un bail relie un bien à un locataire pour une période donnée, avec un loyer e
 |---|---|---|---|
 | 2026-09-17 | ajouter-un-bail | reprise | Création d'un bail depuis la page Baux. |
 | 2026-09-28 | loc-19-modifier-supprimer-bail | front `f58f4ca` · back `0da2a49` | Modification d'un bail (dates, loyer, dépôt ; bien et locataire fixes) et suppression définitive après confirmation, refusée si le bail a des paiements ou des avis d'échéance. Chevauchement de périodes sur un même bien refusé. |
+| 2026-09-28 | loc-20-icone-paiements-baux | front `87c5190` | L'accès aux paiements d'un bail depuis la liste devient une icône billet avec infobulle « Voir les paiements de ce bail », placée avant Modifier et Supprimer. |
