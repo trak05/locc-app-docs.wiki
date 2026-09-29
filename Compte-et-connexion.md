@@ -1,13 +1,15 @@
 # Compte et connexion
 
-> **Statut :** la dernière connexion, la modification des informations personnelles, le changement de mot de passe (accessible uniquement depuis « Mon profil »), le mot de passe oublié et la déconnexion sont livrés.
+> **Statut :** la dernière connexion, la modification des informations personnelles, le changement de mot de passe (accessible uniquement depuis « Mon profil »), le mot de passe oublié et la déconnexion sont livrés. Depuis loc-22, l'écran de connexion propose aussi la création d'un compte Parking, et « Mon profil » l'activation du module Parking.
 
 ## Résumé
-Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se connecter, se déconnecter, repérer une connexion qu'il n'a pas faite lui-même, tenir à jour ses informations personnelles, changer son mot de passe et en définir un nouveau s'il l'a oublié. Il concerne de la même façon le propriétaire et le locataire, chacun n'agissant que sur son propre compte.
+Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se connecter, se déconnecter, repérer une connexion qu'il n'a pas faite lui-même, tenir à jour ses informations personnelles, changer son mot de passe et en définir un nouveau s'il l'a oublié. Il concerne de la même façon le propriétaire, le locataire et les comptes du module [[Parking|Parking]] (loueur de place, voyageur), chacun n'agissant que sur son propre compte.
 
 ## Acteurs
 - **Propriétaire (OWNER)** : voit sa connexion précédente, modifie ses informations personnelles, change son mot de passe, se déconnecte, réinitialise son mot de passe oublié.
 - **Locataire (TENANT)** : mêmes possibilités, uniquement pour son propre compte.
+- **Compte Parking (loueur de place ou voyageur)** : se connecte, se déconnecte, modifie ses informations sur « Mon profil », change son mot de passe et peut le réinitialiser s'il l'a oublié.
+- **Visiteur** : peut créer un compte Parking depuis l'écran de connexion (voir [[Parking|Parking]]).
 
 ## Parcours utilisateur
 
@@ -16,14 +18,20 @@ Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se conne
 2. Son tableau de bord affiche « Dernière connexion : le JJ/MM/AAAA à HHhMM », c'est-à-dire la date de sa connexion **précédente**, pas celle en cours.
 3. Lors de sa toute première connexion, le tableau de bord affiche « Première connexion ».
 
+### Arriver sur son accueil après la connexion
+1. Un propriétaire ou un locataire arrive sur son tableau de bord, comme avant, qu'il ait activé le module Parking ou non.
+2. Un compte créé par l'inscription Parking arrive directement sur l'accueil Parking de son rôle (loueur de place ou voyageur).
+3. Sur l'écran de connexion, un lien « Créer un compte Parking » ouvre l'inscription au module Parking (voir [[Parking|Parking]]). Une fois inscrit, l'utilisateur est connecté aussitôt.
+
 ### Modifier ses informations personnelles
 1. Depuis la barre de navigation, l'utilisateur connecté clique sur sa pastille d'initiales. Une page « Mon profil » s'ouvre.
-2. Elle affiche ses informations actuelles, déjà remplies : nom, prénom, email, téléphone, civilité. Son identifiant de connexion et son rôle sont affichés sans pouvoir être modifiés.
+2. Elle affiche ses informations actuelles, déjà remplies : nom, prénom, email, téléphone, civilité. Son identifiant de connexion et son rôle (« Propriétaire » ou « Locataire », ligne absente pour un compte Parking seul) sont affichés sans pouvoir être modifiés. S'il a un rôle Parking, une ligne « Rôle Parking » (« Loueur de place » ou « Voyageur ») s'affiche aussi, en lecture seule.
 3. Il modifie ce qu'il souhaite et enregistre.
 4. Si une saisie est invalide (champ obligatoire vide, email mal formé, email déjà utilisé par un autre compte), l'enregistrement est bloqué et un message explique pourquoi. Ses autres saisies sont conservées.
 5. Si tout est correct, le message « Vos informations ont été mises à jour. » s'affiche et il reste sur la page. Sa pastille et tous les affichages de son nom et prénom se mettent à jour aussitôt, sans recharger l'application.
 6. Un lien « Changer mon mot de passe » mène à la page de changement de mot de passe.
-7. Le lien « Retour » ramène au tableau de bord sans rien enregistrer : ses informations d'origine restent inchangées.
+7. Le lien « Retour » ramène à son accueil (tableau de bord, ou accueil Parking pour un compte Parking seul) sans rien enregistrer : ses informations d'origine restent inchangées.
+8. Un propriétaire ou un locataire qui n'a pas encore de rôle Parking y trouve aussi « Activer le module Parking » (voir [[Parking|Parking]]).
 
 ### Changer son mot de passe
 1. Depuis la page « Mon profil » (pastille d'initiales), l'utilisateur connecté clique sur « Changer mon mot de passe ». Une page dédiée s'ouvre, distincte de ses informations personnelles. La barre de navigation ne propose plus de lien « Mot de passe ».
@@ -60,7 +68,8 @@ Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se conne
 ### Informations personnelles
 - Chacun ne peut modifier que ses propres informations depuis la page « Mon profil », quel que soit son rôle. Le propriétaire continue de gérer les informations de ses locataires depuis la gestion des locataires.
 - Informations modifiables : nom et prénom (obligatoires), email (obligatoire, au format valide), téléphone (facultatif, saisie libre), civilité (facultative : M ou Mme).
-- L'identifiant de connexion et le rôle ne sont pas modifiables. Changer son email ne change pas son identifiant : on continue à se connecter de la même façon.
+- Exception : pour un compte ayant un rôle Parking, le téléphone est obligatoire et doit être un numéro valide (numéros étrangers acceptés).
+- L'identifiant de connexion, le rôle et le rôle Parking ne sont pas modifiables. Changer son email ne change pas son identifiant : on continue à se connecter de la même façon.
 - Un email déjà utilisé par un autre compte est refusé (« Cet email est déjà utilisé »), **sans tenir compte des majuscules** : `A@x.fr` et `a@x.fr` sont considérés comme le même email.
 - Le téléphone n'a pas à être unique.
 - Changer son email **ne redemande pas** le mot de passe actuel (choix assumé pour cette version). Le nouvel email devient l'adresse utilisée pour le mot de passe oublié.
@@ -82,6 +91,12 @@ Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se conne
 - Dans l'application, le seul accès est le lien « Changer mon mot de passe » de la page « Mon profil », pour les deux rôles. L'adresse directe de la page reste utilisable (favoris). Sur cette page, aucune rubrique de la barre de navigation n'est mise en évidence.
 - Sur l'application installée, l'ancienne barre de navigation (lien « Mot de passe » encore fonctionnel) peut rester visible jusqu'à la mise à jour automatique de l'application.
 - Les utilisateurs ne sont pas prévenus du nouvel emplacement.
+
+### Accès selon le rôle
+- Après la connexion, chacun arrive sur son accueil : tableau de bord pour un propriétaire ou un locataire, accueil Parking de son rôle pour un compte Parking seul.
+- Les écrans de gestion locative (tableau de bord, biens, locataires, baux, paiements) sont réservés aux propriétaires et aux locataires. Un compte Parking seul qui en ouvre un par son adresse est renvoyé vers son accueil Parking.
+- **Changement d'accès (loc-22)** : la liste des biens est désormais réservée aux propriétaires et aux locataires ; un compte sans rôle de gestion locative n'y a plus accès.
+- « Mon profil », le changement de mot de passe, le mot de passe oublié et la déconnexion restent accessibles à tous les comptes.
 
 ### Déconnexion
 - Disponible sur tous les écrans de l'application une fois connecté (fonction existante, vérifiée dans le cadre de loc-12).
@@ -118,3 +133,4 @@ Ce domaine couvre l'accès de chaque utilisateur à son propre compte : se conne
 | 2026-09-24 | loc-13-mot-de-passe-oublie | front `eda2325` · back `9bd910d` | Réinitialisation d'un mot de passe oublié par email depuis l'écran de connexion. |
 | 2026-09-24 | loc-9-modifier-profil | front `153ab65` · back `ddc6c57` | Modification de ses informations personnelles depuis la pastille de profil, email unique sans tenir compte des majuscules, lien vers le changement de mot de passe. |
 | 2026-09-24 | loc-14-retirer-mot-de-passe-navigation | front `b0e90c0` | Retrait du lien « Mot de passe » de la barre de navigation : le changement de mot de passe s'ouvre depuis « Mon profil », et la page de mot de passe ramène au profil (« Retour au profil »). |
+| 2026-09-29 | loc-22-parking-inscription | front `eefdb88` · back `6f934a5` | Lien « Créer un compte Parking » sur l'écran de connexion ; arrivée après connexion sur l'accueil propre au rôle ; rôle Parking en lecture seule et activation du module sur « Mon profil » ; téléphone obligatoire pour un compte Parking ; écrans de gestion locative, dont la liste des biens, réservés aux propriétaires et locataires. |

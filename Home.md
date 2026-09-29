@@ -6,6 +6,7 @@
 
 - **Propriétaire (OWNER)** : gère les biens, les locataires et les baux, suit les loyers, génère les documents (reçus, avis d'échéance) et reçoit les notifications.
 - **Locataire (TENANT)** : consulte et télécharge les documents relatifs à ses propres loyers.
+- **Loueur de place / Voyageur (module Parking)** : rôles du module [[Parking|Parking]], place de marché de places de parking en Tunisie ; obtenus par l'inscription Parking ou par activation du module depuis « Mon profil » (un seul rôle Parking par compte).
 
 ## Domaines documentés
 
@@ -14,10 +15,11 @@
 | Baux | [[Baux|Baux]] | ajouter-un-bail, loc-19-modifier-supprimer-bail, loc-20-icone-paiements-baux | 2026-09-28 |
 | Paiements et reçus | [[Paiements et reçus|Paiements-et-recus]] | loc-5-recu-paiement-pdf, loc-18-retirer-paiements-navbar, loc-19-modifier-supprimer-bail, loc-20-icone-paiements-baux | 2026-09-28 |
 | Avis d'échéance | [[Avis d'échéance|Avis-d-echeance]] | loc-6-avis-echeance, loc-7-avis-echeance-enrichi, loc-8-notification-avis-echeance | 2026-09-23 |
-| Compte et connexion | [[Compte et connexion|Compte-et-connexion]] | loc-10-derniere-connexion, loc-12-securite-compte-connecte, loc-13-mot-de-passe-oublie, loc-9-modifier-profil, loc-14-retirer-mot-de-passe-navigation | 2026-09-24 |
+| Compte et connexion | [[Compte et connexion|Compte-et-connexion]] | loc-10-derniere-connexion, loc-12-securite-compte-connecte, loc-13-mot-de-passe-oublie, loc-9-modifier-profil, loc-14-retirer-mot-de-passe-navigation, loc-22-parking-inscription | 2026-09-29 |
 | Taux d'occupation | [[Taux d'occupation|Taux-d-occupation]] | loc-11-taux-occupation | 2026-09-24 |
 | Mentions légales | [[Mentions légales|Mentions-legales]] | loc-16-mentions-legales | 2026-09-28 |
-| Navigation | [[Navigation|Navigation]] | loc-17-logo-retour-accueil, loc-18-retirer-paiements-navbar | 2026-09-28 |
+| Navigation | [[Navigation|Navigation]] | loc-17-logo-retour-accueil, loc-18-retirer-paiements-navbar, loc-22-parking-inscription | 2026-09-29 |
+| Parking | [[Parking|Parking]] | loc-22-parking-inscription | 2026-09-29 |
 | Installation et mise à jour | [[Installation et mise à jour|Installation-et-mise-a-jour]] | loc-21-deploiement-docker-vm | 2026-09-28 |
 
 ## Évolutions sans impact métier

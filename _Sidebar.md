@@ -11,4 +11,5 @@
 - [[Taux d'occupation|Taux-d-occupation]]
 - [[Mentions légales|Mentions-legales]]
 - [[Navigation|Navigation]]
+- [[Parking|Parking]]
 - [[Installation et mise à jour|Installation-et-mise-a-jour]]

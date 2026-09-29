@@ -16,13 +16,15 @@ Ce domaine décrit comment l'utilisateur connecté se déplace dans l'applicatio
 
 ## Règles métier
 - Le logo de la barre de navigation est le seul accès à la page d'accueil depuis le menu : l'entrée « Accueil » n'existe plus, ni sur ordinateur ni sur mobile.
-- La page d'accueil est la même adresse pour les deux rôles ; c'est son contenu qui s'adapte au rôle connecté.
+- La page d'accueil est la même adresse pour le propriétaire et le locataire ; c'est son contenu qui s'adapte au rôle connecté. Pour un compte Parking seul, le logo mène à l'accueil Parking de son rôle (voir [[Parking|Parking]]).
 - Le logo garde son apparence habituelle ; seuls le pointeur et l'infobulle signalent qu'il est cliquable.
 - Aucune rubrique du menu n'est mise en évidence lorsque l'utilisateur est sur la page d'accueil.
 - Le logo s'utilise au clavier (Tab puis Entrée) et est annoncé par les lecteurs d'écran comme un lien « Retour à l'accueil ».
 - Cliquer sur le logo depuis la page d'accueil ne provoque ni erreur ni perte de ce qui est affiché.
 - Si la session a expiré, l'utilisateur est renvoyé vers l'écran de connexion, comme pour toute autre rubrique du menu.
 - La barre de navigation présente, dans cet ordre : le logo « Loc App » (retour à l'accueil), Biens, Locataires, Baux, puis la cloche de notifications (propriétaire), la pastille de profil et Déconnexion.
+- Biens, Locataires et Baux ne sont proposés qu'aux propriétaires et aux locataires : un compte Parking seul ne voit que le logo, l'entrée « Parking », la pastille de profil et Déconnexion.
+- Une entrée « Parking » apparaît pour tout compte ayant un rôle Parking (inscription Parking ou activation depuis « Mon profil ») et mène à l'accueil Parking de son rôle. Après une activation, elle apparaît sans recharger l'application. Sans rôle Parking, la barre est inchangée.
 - Le menu ne propose pas d'entrée « Paiements », pour aucun des deux rôles, ni sur ordinateur ni sur mobile. Les écrans de paiements restent accessibles par leurs chemins existants (depuis un bail, depuis le tableau de bord) et par adresse directe ; aucun repère de remplacement n'est ajouté au menu.
 - Sur mobile, la barre est la même que sur ordinateur (pas de menu déroulant) : le logo y reste visible et fonctionnel.
 
@@ -38,3 +40,4 @@ Ce domaine décrit comment l'utilisateur connecté se déplace dans l'applicatio
 |---|---|---|---|
 | 2026-09-28 | loc-17-logo-retour-accueil | front `0a0840a` | Le logo de la barre de navigation ramène à la page d'accueil propre au rôle ; l'entrée « Accueil » est retirée du menu. |
 | 2026-09-28 | loc-18-retirer-paiements-navbar | front `1f3a75c` | L'entrée « Paiements » est retirée de la barre de navigation (ordinateur et mobile, tous rôles) ; les écrans de paiements restent accessibles depuis un bail, le tableau de bord ou par adresse directe. |
+| 2026-09-29 | loc-22-parking-inscription | front `eefdb88` · back `6f934a5` | Entrée « Parking » pour les comptes ayant un rôle Parking ; rubriques de gestion locative masquées pour un compte Parking seul, dont le logo mène à son accueil Parking. |
