@@ -1,6 +1,6 @@
 # Parking
 
-> **Statut :** étape 2/6 livrée — inscription au module Parking avec choix du rôle, activation depuis « Mon profil » pour un propriétaire ou un locataire (étape 1), puis publication, modification et retrait de ses places par le loueur depuis « Mes places » (étape 2). L'accueil voyageur reste vide pour l'instant. Les étapes suivantes sont prévues : rechercher une place (loc-24), demander une réservation (loc-25), accepter ou refuser une demande (loc-26), suivre le paiement (loc-27).
+> **Statut :** étape 3/6 livrée — inscription au module Parking avec choix du rôle, activation depuis « Mon profil » pour un propriétaire ou un locataire (étape 1), publication, modification et retrait de ses places par le loueur depuis « Mes places » (étape 2), puis recherche d'une place par ville et par dates et consultation de son détail par le voyageur (étape 3). Les étapes suivantes sont prévues : demander une réservation (loc-25), accepter ou refuser une demande (loc-26), suivre le paiement (loc-27).
 
 ## Résumé
 Le module Parking est une place de marché de places de parking en Tunisie, proposée à côté de la gestion locative, qui reste inchangée. Il met en relation des **loueurs de place** (particuliers ou professionnels qui possèdent une place) et des **voyageurs** qui cherchent une place. Un visiteur peut créer lui-même son compte Parking, sans attendre qu'on le lui crée ; un propriétaire ou un locataire déjà inscrit peut activer le module sur son compte existant.
@@ -8,7 +8,7 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 ## Acteurs
 - **Visiteur** : crée un compte Parking depuis l'écran de connexion en choisissant son rôle (loueur de place ou voyageur).
 - **Loueur de place** : publie, modifie et retire ses places de parking depuis « Mes places » ; la gestion des demandes de réservation est à venir.
-- **Voyageur** : accède à l'espace Parking « Voyageur » (recherche et demandes de réservation à venir).
+- **Voyageur** : recherche les places d'une ville pour ses dates d'arrivée et de départ, voit le prix total de son séjour et consulte le détail d'une place (sans son adresse exacte) ; les demandes de réservation sont à venir.
 - **Propriétaire (OWNER)** : peut activer le module Parking depuis « Mon profil » en choisissant un rôle Parking ; sa gestion locative est inchangée.
 - **Locataire (TENANT)** : mêmes possibilités que le propriétaire pour l'activation.
 
@@ -30,7 +30,7 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 
 ### Accueil Parking
 1. L'accueil du loueur de place est la rubrique « Mes places » (voir ci-dessous).
-2. L'accueil « Espace Parking — Voyageur » annonce qu'il pourra bientôt rechercher une place et envoyer ses demandes de réservation, avec un encart « Bientôt disponible » tant que les étapes suivantes ne sont pas livrées.
+2. L'accueil « Espace Parking — Voyageur » est la recherche de places (voir « Rechercher une place » ci-dessous).
 
 ### Publier, modifier et retirer une place (loueur de place)
 1. Le loueur arrive sur « Mes places ». Au départ la liste est vide et un message l'invite à publier sa première place ; ensuite ses places s'affichent, les plus récemment publiées en premier.
@@ -38,6 +38,18 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 3. Si une information obligatoire manque ou si le prix n'est pas strictement positif, la publication est bloquée, un message explique pourquoi et ses saisies sont conservées.
 4. **Modifier** : il ouvre une place de sa liste ; le formulaire est pré-rempli avec les valeurs actuelles. Après enregistrement, les nouvelles valeurs s'affichent et sont conservées après rechargement.
 5. **Retirer** : il retire une place après avoir confirmé ; elle disparaît de sa liste. Si la place a une réservation acceptée à venir, le retrait est refusé avec un message (cas qui ne pourra se produire qu'une fois les réservations livrées).
+
+### Rechercher une place (voyageur)
+1. Le voyageur connecté arrive sur « Espace Parking — Voyageur ». Il choisit une ville parmi les 24 chefs-lieux, une date d'arrivée et une date de départ, puis lance la recherche.
+2. Si une saisie est invalide (ville ou date manquante, date d'arrivée passée, départ avant l'arrivée, période de plus de 60 jours), la recherche est bloquée, un message explique pourquoi et ses saisies sont conservées.
+3. Les résultats indiquent le nombre de places trouvées, la ville, les dates et le nombre de jours. Chaque place montre son quartier, son type, son prix par jour et le prix total du séjour (par exemple « 37,500 DT »), de la moins chère à la plus chère.
+4. Si aucune place ne correspond, un message l'invite à essayer une autre ville ou d'autres dates.
+
+### Consulter une place (voyageur)
+1. Depuis les résultats, le voyageur ouvre une place : il voit la ville, le quartier, le type, le prix par jour, le prix total (avec le nombre de jours et les dates) et la description (« Aucune description. » si le loueur n'en a pas mis).
+2. Une mention lui indique que l'adresse exacte et le téléphone du loueur lui seront communiqués après acceptation de sa demande. À la place d'un bouton « Réserver », un encart non cliquable « Réservation bientôt disponible » s'affiche.
+3. Si la place a été retirée entre-temps, le message « Cette place n'est plus disponible. » s'affiche.
+4. « Retour aux résultats » (ou le retour du navigateur) ramène à la recherche avec ses critères et ses résultats conservés ; recharger la page redonne le même affichage.
 
 ## Règles métier
 - Deux rôles Parking : loueur de place et voyageur. Un compte a **au plus un** rôle Parking.
@@ -60,16 +72,29 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 - Type de place : couverte ou non couverte. Une place accueille un seul véhicule.
 - Un seul prix par jour, en dinars tunisiens, strictement positif ; les millimes sont acceptés (3 décimales au plus) et le prix s'affiche sous la forme « 12,500 DT ».
 - Description facultative, 1 000 caractères au plus. Pas de photos.
-- L'adresse exacte n'est visible que par le loueur : elle ne sera communiquée au voyageur qu'après acceptation de sa réservation (la recherche ne montrera que la ville et le quartier).
+- L'adresse exacte n'est visible que par le loueur : elle ne sera communiquée au voyageur qu'après acceptation de sa réservation (la recherche et le détail ne montrent que la ville et le quartier).
 - Une place est visible dès sa publication, sans modération. Pas de suspension temporaire ni de dates bloquées.
 - Modifier le prix ne change pas les réservations déjà demandées (le prix est figé au moment de la demande) ; aucun avertissement n'est affiché lors de la modification.
 - Pas de limite du nombre de places par loueur ; plusieurs places peuvent partager la même adresse.
 - Le retrait est définitif : une place retirée ne peut pas être restaurée, n'apparaît plus nulle part et ne sera jamais proposée en recherche, mais son historique est conservé. Le retrait est refusé si la place a une réservation acceptée à venir ; il reste permis si elle n'a que des demandes en attente, qui seront alors annulées (règle finalisée avec les réservations).
 - Un loueur ne voit, ne modifie et ne retire que ses propres places ; les places d'un autre loueur lui sont inaccessibles comme si elles n'existaient pas.
 
+### Recherche de places
+- La recherche et le détail d'une place sont réservés au voyageur connecté (compte Parking voyageur, ou propriétaire / locataire ayant activé le rôle voyageur). Un visiteur non connecté est renvoyé vers la connexion ; un loueur est renvoyé vers « Mes places ».
+- Recherche par ville uniquement, avec une date d'arrivée et une date de départ ; pas de filtre (type, prix), pas de pagination.
+- Les jours d'arrivée et de départ sont inclus : du 1er au 3, le séjour compte 3 jours ; arrivée et départ le même jour = 1 jour. Réserver pour le jour même est possible.
+- Période de 60 jours au plus ; aucune limite sur l'éloignement de la date d'arrivée.
+- « Aujourd'hui » s'entend à l'heure de Tunisie : une date d'arrivée antérieure est refusée.
+- Prix total = prix par jour × nombre de jours, en dinars tunisiens, sans commission.
+- Tri unique : prix par jour croissant ; à prix égal, la place la plus récemment publiée d'abord.
+- Ni l'adresse exacte, ni l'identité, ni le téléphone du loueur ne sont montrés au voyageur ; ils ne lui seront communiqués qu'après acceptation de sa demande.
+- Pour l'instant, une place « disponible » est une place publiée et non retirée dans la ville choisie ; les dates servent à valider la période et à calculer le prix total. L'exclusion des places ayant une réservation acceptée qui chevauche les dates est prévue avec l'acceptation des demandes (loc-26) ; une demande seulement en attente ne bloquera jamais une place.
+- Une place retirée n'apparaît plus dans les résultats ; ouverte pendant sa consultation, elle affiche « Cette place n'est plus disponible. » (pas de rafraîchissement automatique d'un détail déjà affiché).
+
 ## Hors périmètre
-- Recherche de places, demande de réservation, acceptation ou refus, paiement (étapes loc-24 à loc-27).
-- Photos des places, modération avant mise en ligne, suspension temporaire d'une place, dates bloquées ou calendrier de disponibilité.
+- Demande de réservation (loc-25) ; acceptation ou refus, exclusion des places réservées sur la période, communication de l'adresse et du téléphone du loueur (loc-26) ; paiement (loc-27).
+- Filtres de recherche (type, prix), autres tris, carte, pagination ; recherche sans ville, sur plusieurs villes ou par quartier ; accès à la recherche sans être connecté.
+- Limite sur l'éloignement de la date d'arrivée ; rafraîchissement automatique d'un détail ouvert.- Photos des places, modération avant mise en ligne, suspension temporaire d'une place, dates bloquées ou calendrier de disponibilité.
 - Plusieurs tarifs (à l'heure, à la semaine, au mois) ; commission de la plateforme.
 - Restauration d'une place retirée.
 - Double rôle Parking, changement de rôle, désactivation du module ; passage d'un compte Parking en propriétaire ou locataire.
@@ -82,3 +107,4 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 |---|---|---|---|
 | 2026-09-29 | loc-22-parking-inscription | front `eefdb88` · back `6f934a5` | Création du module Parking (étape 1/6) : inscription publique avec choix du rôle loueur de place / voyageur, activation depuis « Mon profil » pour un propriétaire ou un locataire, accueils Parking vides propres à chaque rôle, cloisonnement entre gestion locative et Parking. |
 | 2026-09-29 | loc-23-parking-publier-place | front `7f9c94b`, `7494dfe` · back `e09c7f9` | Étape 2/6 : l'accueil du loueur devient « Mes places » ; publication, modification et retrait définitif de ses places (ville parmi les 24 chefs-lieux, quartier, adresse cachée aux voyageurs jusqu'à acceptation, couverte ou non, prix par jour en DT avec millimes, description facultative), sans photos ni modération. |
+| 2026-09-29 | loc-24-parking-rechercher-place | front `acce5b4` · back `3edab75` | Étape 3/6 : l'accueil voyageur devient la recherche de places par ville et par dates (jours inclus, 60 jours maximum, aujourd'hui à l'heure de Tunisie), avec prix total, tri par prix puis la plus récente, et détail d'une place sans adresse ni téléphone du loueur ; « disponible » = publiée et non retirée, l'exclusion des places réservées viendra avec loc-26. |
