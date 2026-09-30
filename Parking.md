@@ -1,14 +1,14 @@
 # Parking
 
-> **Statut :** étape 4/6 livrée — inscription au module Parking avec choix du rôle, activation depuis « Mon profil » pour un propriétaire ou un locataire (étape 1), publication, modification et retrait de ses places par le loueur depuis « Mes places » (étape 2), puis recherche d'une place par ville et par dates et consultation de son détail par le voyageur (étape 3), puis demande de réservation d'une place et suivi / annulation de ses demandes dans « Mes réservations » par le voyageur (étape 4). Les étapes suivantes sont prévues : accepter ou refuser une demande (loc-26), suivre le paiement (loc-27).
+> **Statut :** étape 5/6 livrée — le loueur consulte les demandes reçues pour ses places et les accepte, les refuse ou annule une réservation acceptée (étape 5). Rappel des étapes précédentes : inscription au module Parking avec choix du rôle, activation depuis « Mon profil » pour un propriétaire ou un locataire (étape 1), publication, modification et retrait de ses places par le loueur depuis « Mes places » (étape 2), puis recherche d'une place par ville et par dates et consultation de son détail par le voyageur (étape 3), puis demande de réservation d'une place et suivi / annulation de ses demandes dans « Mes réservations » par le voyageur (étape 4). L'étape suivante est prévue : suivre le paiement (loc-27).
 
 ## Résumé
 Le module Parking est une place de marché de places de parking en Tunisie, proposée à côté de la gestion locative, qui reste inchangée. Il met en relation des **loueurs de place** (particuliers ou professionnels qui possèdent une place) et des **voyageurs** qui cherchent une place. Un visiteur peut créer lui-même son compte Parking, sans attendre qu'on le lui crée ; un propriétaire ou un locataire déjà inscrit peut activer le module sur son compte existant.
 
 ## Acteurs
 - **Visiteur** : crée un compte Parking depuis l'écran de connexion en choisissant son rôle (loueur de place ou voyageur).
-- **Loueur de place** : publie, modifie et retire ses places de parking depuis « Mes places » ; retirer une place annule automatiquement ses demandes en attente. Il ne voit pas encore les demandes reçues : leur consultation, leur acceptation et leur refus sont à venir (loc-26).
-- **Voyageur** : recherche les places d'une ville pour ses dates d'arrivée et de départ, voit le prix total de son séjour et consulte le détail d'une place (sans son adresse exacte), en demande la réservation, puis suit et annule ses demandes dans « Mes réservations ».
+- **Loueur de place** : publie, modifie et retire ses places de parking depuis « Mes places » ; retirer une place annule automatiquement ses demandes en attente. Il consulte dans « Demandes reçues » les demandes sur ses places, les accepte ou les refuse, et peut annuler une réservation acceptée avant l'arrivée.
+- **Voyageur** : recherche les places d'une ville pour ses dates d'arrivée et de départ, voit le prix total de son séjour et consulte le détail d'une place (sans son adresse exacte), en demande la réservation, puis suit et annule ses demandes dans « Mes réservations » ; une fois sa demande acceptée, il y découvre l'adresse exacte et le téléphone du loueur.
 - **Propriétaire (OWNER)** : peut activer le module Parking depuis « Mon profil » en choisissant un rôle Parking ; sa gestion locative est inchangée.
 - **Locataire (TENANT)** : mêmes possibilités que le propriétaire pour l'activation.
 
@@ -37,7 +37,7 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 2. **Publier** : il renseigne la ville (à choisir dans une liste), le quartier et l'adresse, le type de place (couverte ou non couverte), le prix par jour en dinars tunisiens et, s'il le souhaite, une description. La place apparaît aussitôt dans sa liste et est en ligne dès sa publication.
 3. Si une information obligatoire manque ou si le prix n'est pas strictement positif, la publication est bloquée, un message explique pourquoi et ses saisies sont conservées.
 4. **Modifier** : il ouvre une place de sa liste ; le formulaire est pré-rempli avec les valeurs actuelles. Après enregistrement, les nouvelles valeurs s'affichent et sont conservées après rechargement.
-5. **Retirer** : il retire une place après avoir confirmé ; elle disparaît de sa liste et ses demandes en attente sont annulées (« Annulée — place retirée » côté voyageur). Si la place a une réservation acceptée à venir, le retrait est refusé avec un message (cas qui ne pourra se produire qu'une fois l'acceptation livrée, loc-26).
+5. **Retirer** : il retire une place après avoir confirmé ; elle disparaît de sa liste et ses demandes en attente sont annulées (« Annulée — place retirée » côté voyageur). Si la place a une réservation acceptée à venir, le retrait est refusé avec un message.
 
 ### Rechercher une place (voyageur)
 1. Le voyageur connecté arrive sur « Espace Parking — Voyageur ». Il choisit une ville parmi les 24 chefs-lieux, une date d'arrivée et une date de départ, puis lance la recherche.
@@ -47,7 +47,7 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 
 ### Consulter une place (voyageur)
 1. Depuis les résultats, le voyageur ouvre une place : il voit la ville, le quartier, le type, le prix par jour, le prix total (avec le nombre de jours et les dates) et la description (« Aucune description. » si le loueur n'en a pas mis).
-2. Une mention lui indique que l'adresse exacte et le téléphone du loueur lui seront communiqués après acceptation de sa demande. Un bouton « Demander la réservation » lui permet de lancer une demande (voir ci-dessous).
+2. Une mention lui indique que l'adresse exacte et le téléphone du loueur lui seront communiqués après acceptation de sa demande. Si les dates recherchées chevauchent une réservation déjà acceptée, la place n'apparaît pas dans les résultats. Un bouton « Demander la réservation » lui permet de lancer une demande (voir ci-dessous).
 3. Si la place a été retirée entre-temps, le message « Cette place n'est plus disponible. » s'affiche.
 4. « Retour aux résultats » (ou le retour du navigateur) ramène à la recherche avec ses critères et ses résultats conservés ; recharger la page redonne le même affichage.
 
@@ -60,10 +60,20 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 
 ### Suivre et annuler mes réservations (voyageur)
 1. « Mes réservations » est accessible depuis l'en-tête de la recherche ; un lien « Rechercher une place » ramène à la recherche.
-2. Chaque demande affiche la ville, le quartier, les dates, le nombre de jours, le prix total figé, son état et l'état du paiement, ainsi que le véhicule et le message saisis (en lecture seule). L'adresse n'est jamais affichée.
+2. Chaque demande affiche la ville, le quartier, les dates, le nombre de jours, le prix total figé, son état et l'état du paiement, ainsi que le véhicule et le message saisis (en lecture seule). L'adresse n'est affichée que si la demande est « Acceptée ».
 3. Les demandes les plus récentes apparaissent en premier ; tout l'historique est conservé. Si la liste est vide, un message l'invite à rechercher une place.
 4. Tant qu'une demande est « En attente » et que la veille de l'arrivée n'est pas dépassée, il peut l'annuler après confirmation ; elle passe à « Annulée par vous ».
 5. Si le loueur retire la place entre-temps, la demande en attente passe à « Annulée — place retirée ».
+6. Quand le loueur accepte, la demande passe à « Acceptée » et un bloc « Coordonnées du loueur » affiche l'adresse exacte et le téléphone du loueur. S'il refuse ou annule, l'état devient « Refusée » ou « Annulée par le loueur » avec le motif éventuel ; une demande en attente dont l'arrivée est passée devient « Expirée ».
+7. Le voyageur ne peut pas annuler lui-même une réservation acceptée : il contacte le loueur.
+
+### Traiter les demandes reçues (loueur de place)
+1. Depuis « Mes places », le lien « Demandes reçues » ouvre la liste des demandes sur ses seules places ; un lien « Mes places » y ramène.
+2. Chaque demande montre la place, les dates, le nombre de jours, le prix total, le nom du voyageur, son véhicule et son message éventuels, l'état de la demande et du paiement, et la date de la demande. Les demandes « En attente » sont regroupées en premier (arrivée la plus proche d'abord), puis l'historique (le plus récent d'abord).
+3. **Accepter** : sur une demande en attente, après confirmation. Elle passe à « Acceptée », le téléphone du voyageur devient visible pour le loueur, et les autres demandes en attente qui chevauchent les mêmes dates sur cette place passent automatiquement à « Refusée » (motif : « Une autre demande a été acceptée pour ces dates. »).
+4. **Refuser** : sur une demande en attente, après confirmation, avec un motif facultatif (300 caractères au plus) visible du voyageur.
+5. **Annuler une réservation acceptée** : avant le jour de l'arrivée, après confirmation, avec un motif facultatif ; le voyageur en est informé dans « Mes réservations » et la place redevient disponible sur ces dates.
+6. Si l'action est impossible (dates déjà réservées, demande expirée, demande déjà traitée, demande introuvable), un message clair s'affiche et la liste est rechargée.
 
 ## Règles métier
 - Deux rôles Parking : loueur de place et voyageur. Un compte a **au plus un** rôle Parking.
@@ -86,7 +96,7 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 - Type de place : couverte ou non couverte. Une place accueille un seul véhicule.
 - Un seul prix par jour, en dinars tunisiens, strictement positif ; les millimes sont acceptés (3 décimales au plus) et le prix s'affiche sous la forme « 12,500 DT ».
 - Description facultative, 1 000 caractères au plus. Pas de photos.
-- L'adresse exacte n'est visible que par le loueur : elle ne sera communiquée au voyageur qu'après acceptation de sa réservation (la recherche et le détail ne montrent que la ville et le quartier).
+- L'adresse exacte n'est visible que par le loueur : elle n'est communiquée au voyageur qu'après acceptation de sa réservation (la recherche et le détail ne montrent que la ville et le quartier).
 - Une place est visible dès sa publication, sans modération. Pas de suspension temporaire ni de dates bloquées.
 - Modifier le prix ne change pas les réservations déjà demandées (le prix est figé au moment de la demande) ; aucun avertissement n'est affiché lors de la modification.
 - Pas de limite du nombre de places par loueur ; plusieurs places peuvent partager la même adresse.
@@ -101,8 +111,8 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 - « Aujourd'hui » s'entend à l'heure de Tunisie : une date d'arrivée antérieure est refusée.
 - Prix total = prix par jour × nombre de jours, en dinars tunisiens, sans commission.
 - Tri unique : prix par jour croissant ; à prix égal, la place la plus récemment publiée d'abord.
-- Ni l'adresse exacte, ni l'identité, ni le téléphone du loueur ne sont montrés au voyageur ; ils ne lui seront communiqués qu'après acceptation de sa demande.
-- Pour l'instant, une place « disponible » est une place publiée et non retirée dans la ville choisie ; les dates servent à valider la période et à calculer le prix total. L'exclusion des places ayant une réservation acceptée qui chevauche les dates est prévue avec l'acceptation des demandes (loc-26) ; une demande seulement en attente ne bloquera jamais une place.
+- Ni l'adresse exacte, ni le téléphone du loueur ne sont montrés au voyageur dans la recherche et le détail ; ils ne lui sont communiqués qu'après acceptation de sa demande, dans « Mes réservations ».
+- Une place « disponible » est une place publiée et non retirée dans la ville choisie, sans réservation acceptée qui chevauche les dates recherchées. Une demande seulement en attente ne bloque jamais une place.
 - Une place retirée n'apparaît plus dans les résultats ; ouverte pendant sa consultation, elle affiche « Cette place n'est plus disponible. » (pas de rafraîchissement automatique d'un détail déjà affiché).
 
 ### Demandes de réservation
@@ -112,15 +122,27 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 - Pas de doublon : un même voyageur ne peut pas avoir deux demandes en attente sur la même place pour des périodes qui se chevauchent. Des voyageurs différents, ou des places différentes, restent autorisés.
 - Une demande en attente ne bloque jamais la place : d'autres voyageurs peuvent la demander sur les mêmes dates.
 - Véhicule facultatif (50 caractères au plus), message au loueur facultatif (500 caractères au plus).
-- États visibles par le voyageur : « En attente », « Annulée par vous », « Annulée — place retirée ». Paiement toujours « Non payé » à ce stade.
+- États visibles par le voyageur : « En attente », « Acceptée », « Refusée », « Expirée », « Annulée par vous », « Annulée par le loueur », « Annulée — place retirée ». Paiement toujours « Non payé » à ce stade.
 - Annulation gratuite par le voyageur d'une demande en attente jusqu'à la veille de l'arrivée, à l'heure de Tunisie ; le jour de l'arrivée ou après, elle n'est plus possible (le voyageur contacte le loueur). Une demande faite pour le jour même n'est donc jamais annulable.
-- Une demande en attente dont la date d'arrivée est passée reste « En attente » (son expiration viendra avec loc-26) et n'est plus annulable.
+- Une demande en attente dont la date d'arrivée est passée devient « Expirée » (constaté à l'ouverture des listes et à chaque action du loueur, sans traitement planifié) ; accepter reste possible le jour même de l'arrivée.
 - Les dates d'une demande ne sont pas modifiables : il faut l'annuler et en refaire une.
 - Quand le loueur retire une place, toutes ses demandes en attente passent aussitôt à « Annulée — place retirée » ; le retrait reste refusé si la place a une réservation acceptée à venir.
-- Aucune notification n'est envoyée (ni au loueur ni au voyageur) ; le loueur n'a pas encore de vue sur les demandes reçues.
+- Aucune notification n'est envoyée (ni au loueur ni au voyageur) : chacun consulte ses écrans.
+
+### Traitement des demandes par le loueur
+- Seul le loueur de place traite les demandes, et uniquement celles de ses propres places ; une demande d'un autre loueur lui est inaccessible comme si elle n'existait pas. Les autres rôles n'ont aucun accès.
+- Le Parking est une place de marché : le paiement se fait hors application, directement auprès du loueur ; aucun paiement n'est enregistré.
+- Pas de réservation instantanée : chaque demande doit être acceptée par le loueur.
+- Accepter n'est possible que sur une demande en attente dont l'arrivée n'est pas passée, et jamais si la période chevauche une réservation déjà acceptée de la même place (y compris en cas d'acceptations simultanées : une seule aboutit). Une demande simplement adjacente n'est pas concernée.
+- À l'acceptation, les autres demandes en attente qui chevauchent passent automatiquement à « Refusée » avec un motif explicatif.
+- Refuser n'est possible que sur une demande en attente ; le motif est facultatif, 300 caractères au plus, visible du voyageur.
+- Le loueur peut annuler une réservation acceptée strictement avant le jour de l'arrivée, après confirmation ; motif facultatif ; la place redevient disponible.
+- Confidentialité des coordonnées : l'adresse exacte et le téléphone du loueur ne sont visibles du voyageur qu'une fois la demande acceptée ; le téléphone du voyageur n'est visible du loueur qu'une fois acceptée (jamais avant, jamais l'email).
+- Le retrait d'une place ayant une réservation acceptée à venir reste refusé.
 
 ## Hors périmètre
-- Vue loueur des demandes reçues, acceptation ou refus, expiration des demandes en attente dont l'arrivée est passée, annulation d'une réservation acceptée, exclusion des places réservées sur la période, communication de l'adresse et du téléphone du loueur (loc-26) ; passage à « Payé » et suivi du paiement (loc-27).
+- Passage à « Payé » et suivi du paiement (loc-27).
+- Annulation par le voyageur d'une réservation acceptée ; délai maximum de réponse du loueur ; motif obligatoire ; modification des dates ; filtres, pagination et archivage des demandes reçues ; badge de compteur de demandes.
 - Modification des dates d'une demande ; messagerie avec le loueur ; notifications (email ou dans l'application) ; archivage des demandes.
 - Filtres de recherche (type, prix), autres tris, carte, pagination ; recherche sans ville, sur plusieurs villes ou par quartier ; accès à la recherche sans être connecté.
 - Limite sur l'éloignement de la date d'arrivée ; rafraîchissement automatique d'un détail ouvert.
@@ -139,3 +161,4 @@ Le module Parking est une place de marché de places de parking en Tunisie, prop
 | 2026-09-29 | loc-23-parking-publier-place | front `7f9c94b`, `7494dfe` · back `e09c7f9` | Étape 2/6 : l'accueil du loueur devient « Mes places » ; publication, modification et retrait définitif de ses places (ville parmi les 24 chefs-lieux, quartier, adresse cachée aux voyageurs jusqu'à acceptation, couverte ou non, prix par jour en DT avec millimes, description facultative), sans photos ni modération. |
 | 2026-09-29 | loc-24-parking-rechercher-place | front `acce5b4` · back `3edab75` | Étape 3/6 : l'accueil voyageur devient la recherche de places par ville et par dates (jours inclus, 60 jours maximum, aujourd'hui à l'heure de Tunisie), avec prix total, tri par prix puis la plus récente, et détail d'une place sans adresse ni téléphone du loueur ; « disponible » = publiée et non retirée, l'exclusion des places réservées viendra avec loc-26. |
 | 2026-09-29 | loc-25-parking-demander-reservation | front `0ef2682` · back `2c45cae` | Étape 4/6 : le voyageur demande la réservation d'une place depuis son détail (récapitulatif, véhicule et message facultatifs, prix figé, pas de doublon en attente sur la même place pour des dates qui se chevauchent) et suit ses demandes dans « Mes réservations » (En attente, Annulée par vous, Annulée — place retirée ; paiement « Non payé ») ; annulation jusqu'à la veille de l'arrivée à l'heure de Tunisie ; le retrait d'une place par le loueur annule ses demandes en attente. |
+| 2026-09-30 | loc-26-parking-accepter-refuser | front `019cd81` · back `5101895` | Étape 5/6 : rubrique « Demandes reçues » du loueur (en attente d'abord, puis historique) ; acceptation, refus avec motif facultatif et annulation d'une réservation acceptée avant l'arrivée ; refus automatique des demandes chevauchantes, aucune double acceptation ; place exclue de la recherche sur les dates acceptées ; expiration des demandes dont l'arrivée est passée ; adresse et téléphone du loueur visibles du voyageur, et téléphone du voyageur visible du loueur, seulement après acceptation. |
