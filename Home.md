@@ -19,7 +19,7 @@
 | Taux d'occupation | [[Taux d'occupation|Taux-d-occupation]] | loc-11-taux-occupation | 2026-09-24 |
 | Mentions légales | [[Mentions légales|Mentions-legales]] | loc-16-mentions-legales | 2026-09-28 |
 | Navigation | [[Navigation|Navigation]] | loc-17-logo-retour-accueil, loc-18-retirer-paiements-navbar, loc-22-parking-inscription | 2026-09-29 |
-| Parking | [[Parking|Parking]] | loc-22-parking-inscription, loc-23-parking-publier-place, loc-24-parking-rechercher-place, loc-25-parking-demander-reservation, loc-26-parking-accepter-refuser | 2026-09-30 |
+| Parking | [[Parking|Parking]] | loc-22-parking-inscription, loc-23-parking-publier-place, loc-24-parking-rechercher-place, loc-25-parking-demander-reservation, loc-26-parking-accepter-refuser, loc-27-parking-suivi-paiement | 2026-10-01 |
 | Installation et mise à jour | [[Installation et mise à jour|Installation-et-mise-a-jour]] | loc-21-deploiement-docker-vm | 2026-09-28 |
 
 ## Évolutions sans impact métier
