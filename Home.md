@@ -18,7 +18,7 @@
 | Compte et connexion | [[Compte et connexion|Compte-et-connexion]] | loc-10-derniere-connexion, loc-12-securite-compte-connecte, loc-13-mot-de-passe-oublie, loc-9-modifier-profil, loc-14-retirer-mot-de-passe-navigation, loc-22-parking-inscription | 2026-09-29 |
 | Taux d'occupation | [[Taux d'occupation|Taux-d-occupation]] | loc-11-taux-occupation | 2026-09-24 |
 | Mentions légales | [[Mentions légales|Mentions-legales]] | loc-16-mentions-legales | 2026-09-28 |
-| Navigation | [[Navigation|Navigation]] | loc-17-logo-retour-accueil, loc-18-retirer-paiements-navbar, loc-22-parking-inscription, loc-30-role-barre-navigation | 2026-10-01 |
+| Navigation | [[Navigation|Navigation]] | loc-17-logo-retour-accueil, loc-18-retirer-paiements-navbar, loc-22-parking-inscription, loc-30-role-barre-navigation, loc-32-nom-adservio-barre-navigation | 2026-10-01 |
 | Parking | [[Parking|Parking]] | loc-22-parking-inscription, loc-23-parking-publier-place, loc-24-parking-rechercher-place, loc-25-parking-demander-reservation, loc-26-parking-accepter-refuser, loc-27-parking-suivi-paiement | 2026-10-01 |
 | Installation et mise à jour | [[Installation et mise à jour|Installation-et-mise-a-jour]] | loc-21-deploiement-docker-vm | 2026-09-28 |
 

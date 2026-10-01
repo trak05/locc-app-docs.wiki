@@ -30,12 +30,14 @@ Ce domaine décrit comment l'utilisateur connecté se déplace dans l'applicatio
 - Le rôle de l'utilisateur connecté est affiché en français dans la barre, entre la cloche et la pastille de profil : « Propriétaire », « Locataire », « Loueur de place » ou « Voyageur ». Pour un locataire (sans cloche), il apparaît juste à gauche de la pastille.
 - Un utilisateur ayant deux rôles les voit tous deux, séparés par une virgule, le rôle de gestion locative d'abord puis le rôle Parking (ex. « Propriétaire, Loueur de place »).
 - Le rôle est un simple texte, non cliquable, lisible et discret ; il est annoncé « Rôle : … » par les lecteurs d'écran. Il est masqué sur écran étroit (moins de 600 px), sans effet sur la cloche, la pastille et Déconnexion.
+- Le mot « Adservio » (A majuscule, le reste en minuscules) est affiché au centre de la barre, exactement au milieu, quels que soient le rôle et les liens affichés. C'est un simple texte, non cliquable, discret. Il est masqué sur écran de moins de 1024 px pour ne chevaucher aucun autre élément, et n'apparaît pas sur l'écran de connexion. Les autres éléments de la barre sont inchangés.
 - Le rôle suit le compte connecté : il se met à jour avec la pastille (changement de compte, activation du Parking) et rien n'est affiché si personne n'est connecté.
 
 ## Hors périmètre
 - Logo cliquable sur l'écran de connexion et les pages publiques.
 - Refonte graphique de la barre de navigation ou du logo, icône de l'application installée.
 - Menu déroulant ou menu « burger » sur mobile (le rôle n'y est pas affiché).
+- Mot « Adservio » cliquable, logo ou image Adservio, nom configurable, affichage du mot sur mobile ou petite tablette.
 - Rôle cliquable, étiquette colorée par rôle, notion de « rôle actif » ou changement de rôle.
 - Mise en évidence d'une rubrique « page active » pour l'accueil.
 - Réorganisation ou restylage du menu ; nouveau raccourci permanent vers la vue d'ensemble des paiements.
@@ -47,3 +49,4 @@ Ce domaine décrit comment l'utilisateur connecté se déplace dans l'applicatio
 | 2026-09-28 | loc-18-retirer-paiements-navbar | front `1f3a75c` | L'entrée « Paiements » est retirée de la barre de navigation (ordinateur et mobile, tous rôles) ; les écrans de paiements restent accessibles depuis un bail, le tableau de bord ou par adresse directe. |
 | 2026-09-29 | loc-22-parking-inscription | front `eefdb88` · back `6f934a5` | Entrée « Parking » pour les comptes ayant un rôle Parking ; rubriques de gestion locative masquées pour un compte Parking seul, dont le logo mène à son accueil Parking. |
 | 2026-10-01 | loc-30-role-barre-navigation | front `8211ea3` | Le rôle de l'utilisateur (en français, plusieurs rôles séparés par une virgule) s'affiche dans la barre entre la cloche et la pastille ; masqué sur écran étroit, non cliquable. |
+| 2026-10-01 | loc-32-nom-adservio-barre-navigation | front `33fb731` | Le mot « Adservio » s'affiche, en texte simple non cliquable, au centre de la barre de navigation des utilisateurs connectés ; masqué sous 1024 px et absent de l'écran de connexion. |
