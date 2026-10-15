@@ -12,7 +12,7 @@
 
 | Domaine | Page | Specs couvertes | Dernière mise à jour |
 |---|---|---|---|
-| Baux | [[Baux|Baux]] | ajouter-un-bail, loc-19-modifier-supprimer-bail, loc-20-icone-paiements-baux | 2026-09-28 |
+| Baux | [[Baux|Baux]] | ajouter-un-bail, loc-19-modifier-supprimer-bail, loc-20-icone-paiements-baux, loc-37-baux-etat-vide | 2026-10-16 |
 | Paiements et reçus | [[Paiements et reçus|Paiements-et-recus]] | loc-5-recu-paiement-pdf, loc-18-retirer-paiements-navbar, loc-19-modifier-supprimer-bail, loc-20-icone-paiements-baux | 2026-09-28 |
 | Avis d'échéance | [[Avis d'échéance|Avis-d-echeance]] | loc-6-avis-echeance, loc-7-avis-echeance-enrichi, loc-8-notification-avis-echeance | 2026-09-23 |
 | Compte et connexion | [[Compte et connexion|Compte-et-connexion]] | loc-10-derniere-connexion, loc-12-securite-compte-connecte, loc-13-mot-de-passe-oublie, loc-9-modifier-profil, loc-14-retirer-mot-de-passe-navigation, loc-22-parking-inscription | 2026-09-29 |
